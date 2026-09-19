@@ -9,7 +9,6 @@ import xyz.srnyx.annoyingapi.utility.ReflectionUtility;
 
 import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 
 import static xyz.srnyx.annoyingapi.reflection.net.md_5.bungee.api.chat.hover.content.RefContent.CONTENT_ARRAY_CLASS;
 import static xyz.srnyx.annoyingapi.reflection.net.md_5.bungee.api.chat.hover.content.RefContent.CONTENT_CLASS;

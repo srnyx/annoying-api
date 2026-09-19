@@ -31,7 +31,6 @@ import static xyz.srnyx.annoyingapi.reflection.org.bukkit.inventory.meta.RefDama
 import static xyz.srnyx.annoyingapi.reflection.org.bukkit.inventory.meta.RefDamageable.DAMAGEABLE_GET_DAMAGE_METHOD;
 import static xyz.srnyx.annoyingapi.reflection.org.bukkit.inventory.meta.RefDamageable.DAMAGEABLE_SET_DAMAGE_METHOD;
 import static xyz.srnyx.annoyingapi.reflection.org.bukkit.inventory.meta.RefItemMeta.*;
-import static xyz.srnyx.annoyingapi.reflection.org.bukkit.inventory.meta.RefItemMeta.ITEM_META_SET_UNBREAKABLE;
 import static xyz.srnyx.annoyingapi.reflection.org.bukkit.inventory.meta.components.RefCustomModelDataComponent.*;
 
 

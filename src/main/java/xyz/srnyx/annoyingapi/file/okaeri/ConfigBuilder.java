@@ -4,7 +4,6 @@ import eu.okaeri.configs.ConfigManager;
 import eu.okaeri.configs.OkaeriConfig;
 import eu.okaeri.configs.OkaeriConfigOptions;
 import eu.okaeri.configs.exception.OkaeriConfigException;
-import eu.okaeri.configs.exception.OkaeriException;
 import eu.okaeri.configs.migrate.ConfigMigration;
 import eu.okaeri.configs.serdes.commons.SerdesCommons;
 import eu.okaeri.configs.yaml.bukkit.YamlBukkitConfigurer;

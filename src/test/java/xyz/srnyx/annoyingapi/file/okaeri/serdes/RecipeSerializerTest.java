@@ -3,6 +3,7 @@ package xyz.srnyx.annoyingapi.file.okaeri.serdes;
 import eu.okaeri.configs.OkaeriConfig;
 import org.bukkit.Material;
 import org.bukkit.inventory.FurnaceRecipe;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.ShapelessRecipe;
@@ -93,7 +94,7 @@ public class RecipeSerializerTest extends MockBukkitTestSupport {
 
         assertEquals(3, sr.getIngredientList().size());
         final List<Material> types = sr.getIngredientList().stream()
-                .map(i -> i.getType())
+                .map(ItemStack::getType)
                 .toList();
         assertTrue(types.contains(Material.STONE));
         assertTrue(types.contains(Material.OAK_LOG));
