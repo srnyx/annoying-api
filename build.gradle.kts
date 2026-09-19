@@ -122,7 +122,7 @@ galaxy {
                 repositories.add(CODE_MC)
                 group = "de.tr7zw"
                 artifact = "item-nbt-api"
-                version = "2.15.7"
+                version = "2.16.1"
                 relocate("de.tr7zw.changeme.nbtapi")
             }
             library("bstats_base") {
