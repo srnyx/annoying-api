@@ -3,9 +3,10 @@ package xyz.srnyx.annoyingapi.stats.loader;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.faststats.ErrorTracker;
+import dev.faststats.FastStatsContext;
 import dev.faststats.FeatureFlagService;
 import dev.faststats.Metrics;
-import dev.faststats.bukkit.BukkitContext;
+import dev.faststats.bukkit.FastStatsBukkit;
 import dev.faststats.data.Metric;
 import dev.faststats.data.SourceId;
 import eu.okaeri.configs.OkaeriConfig;
@@ -27,16 +28,16 @@ import java.util.function.Function;
 import java.util.logging.Level;
 
 
-public abstract class FastStatsLoader extends StatsLoader<String, BukkitContext> {
+public abstract class FastStatsLoader extends StatsLoader<String, FastStatsContext> {
     @NotNull public final ErrorTracker errorTracker = ErrorTracker.contextAware();
 
-    @Nullable private BukkitContext apiStats;
+    @Nullable private FastStatsContext apiStats;
     @Nullable private Dialect.Stats storageStats;
 
     /**
-     * Do not use {@link BukkitContext.Factory#metrics(Function)}, {@link BukkitContext.Factory#featureFlagService(Function)}, or other similar service creators <b>unless</b> you want to overwrite the default ones the API creates!
+     * Do not use {@link FastStatsContext.Builder#metrics(Function)}, {@link FastStatsContext.Builder#featureFlagService(Function)}, or other similar service creators <b>unless</b> you want to overwrite the default ones the API creates!
      */
-    public void mutateContextFactory(@NotNull BukkitContext.Factory factory) {}
+    public void mutateContextFactory(@NotNull FastStatsContext.Builder builder) {}
 
     public void mutateMetricsFactory(@NotNull Metrics.Factory factory) {}
 
@@ -67,7 +68,7 @@ public abstract class FastStatsLoader extends StatsLoader<String, BukkitContext>
         final Runnable commonFlush = () -> storageStats = null;
 
         // API
-        apiStats = new BukkitContext.Factory(plugin, "724dd679781f2a22c15aefa4b8a7bbcd")
+        apiStats = FastStatsBukkit.builder(plugin).token("724dd679781f2a22c15aefa4b8a7bbcd")
                 .errorTrackerService(errorTracker)
                 .metrics(factory -> {
                     // Flush
@@ -80,11 +81,12 @@ public abstract class FastStatsLoader extends StatsLoader<String, BukkitContext>
 
                     return factory.create();
                 })
-                .create();
+                .build();
         apiStats.ready();
 
         // Plugin
-        final BukkitContext.Factory context = new BukkitContext.Factory(plugin, getId())
+        final FastStatsContext.Builder context = FastStatsBukkit.builder(plugin)
+                .token(getId())
                 .errorTrackerService(errorTracker)
                 .metrics(factory -> {
                     // Common flush
@@ -102,7 +104,7 @@ public abstract class FastStatsLoader extends StatsLoader<String, BukkitContext>
                     return factory.create();
                 });
         mutateContextFactory(context);
-        stats = context.create();
+        stats = context.build();
         stats.ready();
 
         // Log

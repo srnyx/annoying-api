@@ -140,7 +140,7 @@ galaxy {
                 repositories.addAll(FASTSTATS_RELEASES, FASTSTATS_SNAPSHOTS)
                 group = "dev.faststats.metrics"
                 artifact = "core"
-                version = "0.30.2"
+                version = "0.33.0"
                 relocate("dev.faststats")
 
                 library("faststats_config") {
