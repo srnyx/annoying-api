@@ -31,7 +31,6 @@ public class PlayableSoundSerializer implements ObjectSerializer<PlayableSound> 
 
         // category
         final XSound.Category category = data.get("category", XSound.Category.class);
-        if (category == null) throw new IllegalArgumentException("Missing required field: category");
 
         // volume
         final Float volume = data.get("volume", Float.class);

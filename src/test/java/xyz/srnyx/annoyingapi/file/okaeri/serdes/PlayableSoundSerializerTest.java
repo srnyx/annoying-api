@@ -116,11 +116,6 @@ public class PlayableSoundSerializerTest extends MockBukkitTestSupport {
         assertThrows(Exception.class, () -> load("s:\n  category: MASTER"));
     }
 
-    @Test
-    void missingCategoryField_throws() {
-        assertThrows(Exception.class, () -> load("s:\n  sound: ENTITY_PLAYER_LEVELUP"));
-    }
-
     // ------------------------------------------------------------------ All categories
 
     @ParameterizedTest(name = "category={0}")
