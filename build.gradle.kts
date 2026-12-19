@@ -122,7 +122,7 @@ galaxy {
                 repositories.add(CODE_MC)
                 group = "de.tr7zw"
                 artifact = "item-nbt-api"
-                version = "2.16.1"
+                version = "2.16.2"
                 relocate("de.tr7zw.changeme.nbtapi")
             }
             library("bstats_base") {
@@ -140,7 +140,7 @@ galaxy {
                 repositories.addAll(FASTSTATS_RELEASES, FASTSTATS_SNAPSHOTS)
                 group = "dev.faststats.metrics"
                 artifact = "core"
-                version = "0.33.0"
+                version = "0.33.1"
                 relocate("dev.faststats")
 
                 library("faststats_config") {
